@@ -96,6 +96,10 @@ jobs:
         - ++2.13.18 zioProcessJS
         - ++3.3.9 zioProcessJS
     steps:
+    - name: Git Checkout
+      uses: actions/checkout@v7.0.1
+      with:
+        fetch-depth: '0'
     - name: Setup Scala
       uses: actions/setup-java@v6.3.0
       with:
@@ -106,12 +110,8 @@ jobs:
       uses: sbt/setup-sbt@v1.5.7
     - name: Cache Dependencies
       uses: coursier/cache-action@v9.0.1
-    - name: Git Checkout
-      uses: actions/checkout@v7.0.1
-      with:
-        fetch-depth: '0'
     - name: Setup NodeJs
-      uses: actions/setup-node@v7.1.0
+      uses: actions/setup-node@v7.2.0
       with:
         node-version: 21.6.1
         registry-url: https://registry.npmjs.org
@@ -128,6 +128,10 @@ jobs:
         - '21'
         - '25'
     steps:
+    - name: Git Checkout
+      uses: actions/checkout@v7.0.1
+      with:
+        fetch-depth: '0'
     - name: Setup Scala
       uses: actions/setup-java@v6.3.0
       with:
@@ -138,10 +142,6 @@ jobs:
       uses: sbt/setup-sbt@v1.5.7
     - name: Cache Dependencies
       uses: coursier/cache-action@v9.0.1
-    - name: Git Checkout
-      uses: actions/checkout@v7.0.1
-      with:
-        fetch-depth: '0'
     - name: Test
       run: sbt --no-colors ++2.13.18 zioProcessJVM/test
   update-readme:
@@ -272,7 +272,7 @@ jobs:
     - name: Cache Dependencies
       uses: coursier/cache-action@v9.0.1
     - name: Setup NodeJs
-      uses: actions/setup-node@v7.1.0
+      uses: actions/setup-node@v7.2.0
       with:
         node-version: 24.22.1
         registry-url: https://registry.npmjs.org

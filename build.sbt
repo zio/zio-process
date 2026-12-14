@@ -83,7 +83,7 @@ usefulTasks := Seq(
   UsefulTask("testOnly *.YourSpec -- -t \"YourLabel\"", "Only runs tests with matching term").noAlias
 )
 
-val zioVersion = "2.1.26"
+val zioVersion = "2.1.28"
 
 val scalaCollectionCompatVersion = "2.14.0"
 
